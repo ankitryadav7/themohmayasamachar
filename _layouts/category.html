@@ -2,10 +2,10 @@
 layout: default
 ---
 {% assign c = site.categories_list | where: "key", page.cat | first %}
-<h1 class="cat-title">{{ c.hi }} <small>{{ c.en }}</small></h1>
+<h1 class="cat-title">{% include bi.html hi=c.hi en=c.en %}</h1>
 {% assign posts = site.categories[page.cat] %}
 {% if posts and posts.size > 0 %}
 <div class="grid">{% for p in posts %}{% include card.html p=p %}{% endfor %}</div>
 {% else %}
-<p class="empty">इस सेक्शन में जल्द ही खबरें आएँगी। / Stories coming soon.</p>
+<p class="empty">{% include bi.html hi="Is section mein jaldi khabrein aayengi." en="Stories coming soon." %}</p>
 {% endif %}

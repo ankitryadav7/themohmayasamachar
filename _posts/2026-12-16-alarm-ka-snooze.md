@@ -1,13 +1,25 @@
 ---
-title: "सुबह 6 बजे का अलार्म, 9 बार snooze: देश के युवाओं ने बनाया नया रिकॉर्ड"
-summary: "विशेषज्ञ बोले, अलार्म अब सिर्फ़ सुझाव है, आदेश नहीं।"
+title: "Subah 6 baje ka alarm, 9 baar snooze: desh ke yuvaon ne banaya naya record"
+title_en: "6 AM alarm, snoozed 9 times: India's youth set a new record"
+summary: "Experts bole, alarm ab sirf suggestion hai, order nahi."
+summary_en: "Experts say the alarm is now only a suggestion, not an order."
 categories: vyang
-lang: hi
 ---
-देश भर के हॉस्टलों से ख़बर है कि सुबह 6 बजे का अलार्म अब औसतन 9 बार snooze किया जा रहा है।
+<div class="lang-hi" markdown="1">
+Desh bhar ke hostels se khabar hai ki subah 6 baje ka alarm ab average 9 baar snooze kiya ja raha hai.
 
-एक काल्पनिक विशेषज्ञ ने बताया, "युवा अलार्म को अब आदेश नहीं, सिर्फ़ एक सुझाव मानते हैं। 'बस 5 मिनट और' अब राष्ट्रीय वाक्य बन चुका है।"
+Ek kaalpanik expert ne bataya, "Yuva alarm ko ab order nahi, sirf ek suggestion maante hain. 'Bas 5 minute aur' ab rashtriya vaakya ban chuka hai."
 
-वहीं अलार्म घड़ियों के एक काल्पनिक संघ ने माँग की है कि उन्हें भी "मोह माया" से मुक्ति दी जाए।
+Wahin alarm ghadiyon ke ek kaalpanik sangh ne maang ki hai ki unhe bhi "moh maya" se mukti di jaaye.
 
-*मोह माया डेस्क की सलाह: फ़ोन बिस्तर से दूर रखें। बाकी सब मोह माया है।*
+*Moh Maya Desk ki salaah: phone bistar se door rakho. Baaki sab moh maya hai.*
+</div>
+<div class="lang-en" markdown="1">
+Reports from hostels across the country say the 6 AM alarm is now snoozed 9 times on average.
+
+A fictional expert said, "Young people treat the alarm as a suggestion, not an order. 'Just 5 more minutes' is now a national slogan."
+
+Meanwhile, a fictional union of alarm clocks has demanded freedom from all this "moh maya".
+
+*Moh Maya Desk tip: keep your phone away from the bed. Everything else is moh maya.*
+</div>

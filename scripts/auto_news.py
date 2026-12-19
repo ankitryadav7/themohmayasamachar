@@ -3,13 +3,12 @@
 
 Har category ke RSS feeds padhta hai, sabse nayi khabar chunta hai jo pehle
 post nahi hui, Gemini se apne shabdon mein chhota summary likhwata hai, aur
-_posts/ mein Markdown file bana deta hai. Har post ke neeche original source
+_posts/ mein Markdown file bana deta hai, Hinglish aur English dono mein. Har post ke neeche original source
 ka link hota hai. Full article kabhi copy nahi hota.
 
 Env vars:
   GEMINI_API_KEY      (required) Google AI Studio key
   GEMINI_MODEL        default: gemini-flash-latest
-  NEWS_LANG           hinglish | hi | en   (default: hinglish)
   MAX_PER_CATEGORY    default: 1
   DRY_RUN=1           sirf print karo, file mat likho
 Stdlib only, no pip install needed.
@@ -35,11 +34,6 @@ IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 UA = "Mozilla/5.0 (compatible; MohMayaSamacharBot/1.0)"
 MAX_AGE_HOURS = 36
 
-LANG_RULES = {
-    "hinglish": "Write in simple Hinglish (Hindi in Roman/Latin script, like WhatsApp Hindi). Keep proper nouns and technical terms in English.",
-    "hi": "Write in simple Hindi (Devanagari script). Keep proper nouns in their common form.",
-    "en": "Write in simple Indian English.",
-}
 
 
 def fetch(url, timeout=20):
@@ -148,12 +142,13 @@ def gemini(prompt, key, model):
     return None
 
 
-def build_prompt(cat, item, facts, lang):
+def build_prompt(cat, item, facts):
     return f"""You are a careful news editor for "Moh Maya Samachar", an Indian news blog.
-Rewrite the news below as a SHORT original news brief.
+Rewrite the news below as a SHORT original news brief, in TWO versions:
+1. Hinglish: simple Hindi written in Roman/Latin script (like WhatsApp Hindi). Keep names and technical terms in English. No Devanagari.
+2. English: simple Indian English.
 
-Rules:
-- {LANG_RULES[lang]}
+Rules (both versions):
 - Use ONLY facts present in SOURCE TEXT. Never add numbers, names, dates, quotes or claims that are not there.
 - If the source text is too thin to write 3 factual sentences, return {{"skip": true}}.
 - Your own words. Do not copy sentences from the source. No direct quotes longer than 10 words.
@@ -161,7 +156,9 @@ Rules:
 - Body: 90-170 words, 2-4 short paragraphs, Markdown, no headings.
 - Title: max 80 characters. Summary: one line, max 140 characters.
 
-Return JSON only: {{"skip": false, "title": "...", "summary": "...", "body": "..."}}
+Return JSON only:
+{{"skip": false, "title": "Hinglish title", "summary": "Hinglish summary", "body": "Hinglish body",
+  "title_en": "English title", "summary_en": "English summary", "body_en": "English body"}}
 
 CATEGORY: {cat}
 HEADLINE: {item['title']}
@@ -174,9 +171,9 @@ def yaml_str(s):
     return json.dumps(s, ensure_ascii=False)  # JSON string is valid YAML
 
 
-def write_post(cat, item, out, lang, now):
+def write_post(cat, item, out, now):
     date = now.strftime("%Y-%m-%d")
-    slug = slugify(out["title"]) if lang != "hi" else slugify(item["title"])
+    slug = slugify(out.get("title_en") or out["title"])
     path = os.path.join(POSTS, f"{date}-{slug}.md")
     n = 2
     while os.path.exists(path):
@@ -184,18 +181,20 @@ def write_post(cat, item, out, lang, now):
     front = "\n".join([
         "---",
         f"title: {yaml_str(out['title'].strip())}",
+        f"title_en: {yaml_str(out['title_en'].strip())}",
         f"summary: {yaml_str(out.get('summary', '').strip())}",
+        f"summary_en: {yaml_str(out.get('summary_en', '').strip())}",
         f"categories: {cat}",
-        f"lang: {'en' if lang == 'en' else 'hi'}",
         f"date: {now.strftime('%Y-%m-%d %H:%M:%S %z')}",
         "auto: true",
         f"source_name: {yaml_str(source_name(item))}",
         f"source_url: {yaml_str(item['link'])}",
         "---",
     ])
-    body = out["body"].strip()
+    body = (f'<div class="lang-hi" markdown="1">\n{out["body"].strip()}\n</div>\n'
+            f'<div class="lang-en" markdown="1">\n{out["body_en"].strip()}\n</div>\n')
     with open(path, "w", encoding="utf-8") as f:
-        f.write(front + "\n" + body + "\n")
+        f.write(front + "\n" + body)
     return path
 
 
@@ -213,7 +212,6 @@ def main():
     if not key and not dry:
         sys.exit("GEMINI_API_KEY missing (repo Settings > Secrets > Actions)")
     model = os.environ.get("GEMINI_MODEL", "gemini-flash-latest")
-    lang = os.environ.get("NEWS_LANG", "hinglish")
     per_cat = int(os.environ.get("MAX_PER_CATEGORY", "1"))
     with open(FEEDS, encoding="utf-8") as f:
         feeds = json.load(f)
@@ -250,20 +248,20 @@ def main():
                 done += 1
                 continue
             try:
-                out = gemini(build_prompt(cat, item, facts, lang), key, model)
+                out = gemini(build_prompt(cat, item, facts), key, model)
             except Exception as e:
                 print(f"[{cat}] gemini failed: {e}")
                 break
             seen.append(item["link"]); seen.append(item["title"])
             seen_set.add(item["link"]); seen_titles.add(tkey)
-            if not out or out.get("skip") or not out.get("title") or not out.get("body"):
+            if not out or out.get("skip") or not all(out.get(k) for k in ("title", "body", "title_en", "body_en")):
                 print(f"[{cat}] skipped (thin source): {item['title']}")
                 continue
-            words = len(out["body"].split())
-            if words < 50 or words > 300:
+            words = min(len(out["body"].split()), len(out["body_en"].split()))
+            if words < 50 or max(len(out["body"].split()), len(out["body_en"].split())) > 300:
                 print(f"[{cat}] skipped (bad length {words}): {item['title']}")
                 continue
-            path = write_post(cat, item, out, lang, now)
+            path = write_post(cat, item, out, now)
             made.append(path)
             done += 1
             print(f"[{cat}] wrote {os.path.relpath(path, ROOT)}")

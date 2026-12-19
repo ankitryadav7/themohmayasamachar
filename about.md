@@ -1,15 +1,20 @@
 ---
 layout: default
-title: "हमारे बारे में"
+title: "About"
 permalink: /about/
 ---
 <article class="article">
-<h1>हमारे बारे में / About</h1>
-<div class="body" markdown="1">
-**मोह माया समाचार** एक स्वतंत्र हिंदी-इंग्लिश न्यूज़ ब्लॉग है। यहाँ देश, दुनिया, टेक, जॉब्स, खेल, मनोरंजन और व्यंग्य, सब कुछ सीधे और आसान भाषा में मिलेगा।
+<h1>About Moh Maya Samachar</h1>
+<div class="body">
+<div class="lang-hi" markdown="1">
+**Moh Maya Samachar** ek independent news blog hai. Yahan desh, duniya, tech, jobs, khel, manoranjan aur vyang ki khabrein simple Hinglish aur English mein milti hain.
 
-*Moh Maya Samachar is an independent Hindi-English news blog: simple, short and to the point.*
+Har auto-generated khabar ke neeche original source ka link hota hai. Vyang (Satire) section ki khabrein kaalpanik hain, sirf mazaak ke liye.
+</div>
+<div class="lang-en" markdown="1">
+**Moh Maya Samachar** is an independent news blog. It covers India, world, tech, jobs, sports, entertainment and satire in simple Hinglish and English.
 
-व्यंग्य (Satire) सेक्शन की खबरें काल्पनिक हैं और सिर्फ़ मनोरंजन के लिए हैं।
+Every auto-generated brief links to its original source. Stories in the Satire section are fiction, written only for fun.
+</div>
 </div>
 </article>

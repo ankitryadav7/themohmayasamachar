@@ -1,4 +1,4 @@
-# मोह माया समाचार (themohmayasamachar.ankitryadav7.in)
+# Moh Maya Samachar (themohmayasamachar.ankitryadav7.in)
 
 Jekyll news site, GitHub Pages par free host hota hai. No build step needed on your side: GitHub khud build karta hai.
 
@@ -8,13 +8,19 @@ Jekyll news site, GitHub Pages par free host hota hai. No build step needed on y
 
 ```
 ---
-title: "Headline yahan"
-summary: "Ek line ka summary"
+title: "Hinglish headline"
+title_en: "English headline"
+summary: "Hinglish one-line summary"
+summary_en: "English one-line summary"
 categories: khel        # desh | duniya | tech | jobs | khel | manoranjan | vyang
-lang: hi                # hi ya en
 image: /assets/img/photo.jpg   # optional
 ---
-Article text yahan (Markdown).
+<div class="lang-hi" markdown="1">
+Hinglish article yahan (Markdown).
+</div>
+<div class="lang-en" markdown="1">
+English article here (Markdown).
+</div>
 ```
 3. Commit + push. 1-2 minute mein site par live.
 
@@ -36,7 +42,7 @@ Baad mein themohmayasamachar.in kharido toh: `CNAME` file mein naya domain likho
 ## Auto-news bot (GitHub Actions + Gemini, free)
 `.github/workflows/auto-news.yml` din mein 3 baar chalta hai (7 AM, 1 PM, 7 PM IST). Har category (desh, duniya, tech, jobs, khel, manoranjan) se 1 nayi khabar:
 1. `scripts/feeds.json` ke RSS feeds (The Hindu, BBC, Google News) se latest khabar uthata hai.
-2. Gemini se 90-170 words ka **apne shabdon mein summary** likhwata hai, sirf source ke facts se.
+2. Gemini se 90-170 words ka **apne shabdon mein summary** likhwata hai, Hinglish aur English dono mein, sirf source ke facts se.
 3. `_posts/` mein file banake commit karta hai. Har post ke neeche source link hota hai.
 4. `_data/seen_sources.json` se duplicate rokta hai.
 
@@ -45,7 +51,7 @@ Full article kabhi copy nahi hota (copyright safe). Vyang (satire) auto nahi hai
 ### Ek baar ka setup
 1. https://aistudio.google.com/apikey se free Gemini API key banao.
 2. Repo > Settings > Secrets and variables > Actions > **New repository secret**: name `GEMINI_API_KEY`, value = key.
-3. Optional (Variables tab): `NEWS_LANG` = `hinglish` / `hi` / `en`, `MAX_PER_CATEGORY` = `1`, `GEMINI_MODEL` = `gemini-flash-latest`.
+3. Optional (Variables tab): `MAX_PER_CATEGORY` = `1`, `GEMINI_MODEL` = `gemini-flash-latest`.
 4. Actions tab > "Auto news" > **Run workflow** se pehla test chalao.
 
 Feeds badalne hain toh `scripts/feeds.json` edit karo. Bot band karna ho toh Actions > Auto news > Disable workflow.

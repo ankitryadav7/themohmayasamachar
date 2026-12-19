@@ -1,7 +1,7 @@
-title: "मोह माया समाचार"
-title_en: "Moh Maya Samachar"
+title: "Moh Maya Samachar"
 tagline: "Sab khabar, bina moh maya ke"
-description: "Desh, duniya, tech, jobs, khel, manoranjan aur vyang. Hindi aur English mein seedhi khabar."
+tagline_en: "All the news, none of the noise"
+description: "Desh, duniya, tech, jobs, khel, manoranjan aur vyang. Hinglish aur English mein seedhi khabar."
 url: "https://themohmayasamachar.ankitryadav7.in"
 baseurl: ""
 timezone: Asia/Kolkata
@@ -14,13 +14,13 @@ plugins:
 
 # Categories: key = URL slug used in post front matter
 categories_list:
-  - { key: desh,       hi: "देश",       en: "India" }
-  - { key: duniya,     hi: "दुनिया",     en: "World" }
-  - { key: tech,       hi: "टेक",       en: "Tech" }
-  - { key: jobs,       hi: "जॉब्स",      en: "Jobs & Career" }
-  - { key: khel,       hi: "खेल",       en: "Sports" }
-  - { key: manoranjan, hi: "मनोरंजन",    en: "Entertainment" }
-  - { key: vyang,      hi: "व्यंग्य",     en: "Satire" }
+  - { key: desh,       hi: "Desh",       en: "India" }
+  - { key: duniya,     hi: "Duniya",     en: "World" }
+  - { key: tech,       hi: "Tech",       en: "Tech" }
+  - { key: jobs,       hi: "Jobs",       en: "Jobs & Career" }
+  - { key: khel,       hi: "Khel",       en: "Sports" }
+  - { key: manoranjan, hi: "Manoranjan", en: "Entertainment" }
+  - { key: vyang,      hi: "Vyang",      en: "Satire" }
 
 exclude: [README.md, Gemfile, Gemfile.lock, vendor, scripts]
 

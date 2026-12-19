@@ -1,0 +1,25 @@
+---
+layout: default
+---
+{% assign ck = page.categories | first %}
+{% assign cat = site.categories_list | where: "key", ck | first %}
+<article class="article">
+  <a class="kicker" href="{{ '/category/' | append: ck | append: '/' | relative_url }}">{{ cat.hi }} · {{ cat.en }}</a>
+  <h1>{{ page.title }}</h1>
+  {% if page.summary %}<p class="dek">{{ page.summary }}</p>{% endif %}
+  <p class="meta">{{ page.author | default: "मोह माया डेस्क" }} · {{ page.date | date: "%d %b %Y" }}{% if page.lang == 'en' %} · English{% endif %}</p>
+  {% if page.image %}<img class="hero" src="{{ page.image | relative_url }}" alt="">{% endif %}
+  {% if ck == 'vyang' %}<p class="satire-note">यह व्यंग्य है। इसमें लिखी बातें काल्पनिक हैं। / This is satire, not real news.</p>{% endif %}
+  <div class="body">{{ content }}</div>
+  {% if page.source_url %}<p class="source">स्रोत / Source: <a href="{{ page.source_url }}" target="_blank" rel="noopener nofollow">{{ page.source_name }}</a>{% if page.auto %} · यह खबर स्रोत के आधार पर संक्षेप में लिखी गई है।{% endif %}</p>{% endif %}
+  <div class="share">
+    Share: <a href="https://wa.me/?text={{ page.title | url_encode }}%20{{ page.url | absolute_url | url_encode }}" target="_blank" rel="noopener">WhatsApp</a>
+    · <a href="https://twitter.com/intent/tweet?text={{ page.title | url_encode }}&url={{ page.url | absolute_url | url_encode }}" target="_blank" rel="noopener">X</a>
+  </div>
+</article>
+<section class="more">
+  <h2 class="sec">और खबरें</h2>
+  <div class="grid">
+  {% for p in site.posts limit:7 %}{% if p.url != page.url %}{% include card.html p=p %}{% endif %}{% endfor %}
+  </div>
+</section>

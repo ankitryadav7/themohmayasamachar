@@ -1,0 +1,25 @@
+---
+layout: default
+---
+{% assign lead = site.posts | first %}
+{% if lead %}
+<section class="top">
+  <a class="lead" href="{{ lead.url | relative_url }}">
+    {% if lead.image %}<img src="{{ lead.image | relative_url }}" alt="">{% endif %}
+    {% assign lk = lead.categories | first %}{% assign lc = site.categories_list | where: "key", lk | first %}
+    <span class="kicker">{{ lc.hi }}</span>
+    <h1>{{ lead.title }}</h1>
+    {% if lead.summary %}<p>{{ lead.summary }}</p>{% endif %}
+  </a>
+  <aside class="latest">
+    <h2 class="sec">ताज़ा खबरें</h2>
+    <ol>{% for p in site.posts offset:1 limit:6 %}<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a><span class="meta">{{ p.date | date: "%d %b" }}</span></li>{% endfor %}</ol>
+  </aside>
+</section>
+{% endif %}
+{% for c in site.categories_list %}{% assign posts = site.categories[c.key] %}{% if posts and posts.size > 0 %}
+<section class="catblock">
+  <h2 class="sec"><a href="{{ '/category/' | append: c.key | append: '/' | relative_url }}">{{ c.hi }} <small>{{ c.en }}</small> →</a></h2>
+  <div class="grid">{% for p in posts limit:3 %}{% include card.html p=p %}{% endfor %}</div>
+</section>
+{% endif %}{% endfor %}

@@ -1,0 +1,24 @@
+{
+  "desh": [
+    "https://www.thehindu.com/news/national/feeder/default.rss",
+    "https://feeds.bbci.co.uk/hindi/india/rss.xml"
+  ],
+  "duniya": [
+    "https://feeds.bbci.co.uk/news/world/rss.xml",
+    "https://www.thehindu.com/news/international/feeder/default.rss"
+  ],
+  "tech": [
+    "https://www.thehindu.com/sci-tech/technology/feeder/default.rss",
+    "https://feeds.bbci.co.uk/news/technology/rss.xml"
+  ],
+  "jobs": [
+    "https://news.google.com/rss/search?q=freshers+hiring+OR+campus+placement+OR+recruitment+India&hl=en-IN&gl=IN&ceid=IN:en"
+  ],
+  "khel": [
+    "https://www.thehindu.com/sport/feeder/default.rss",
+    "https://feeds.bbci.co.uk/sport/cricket/rss.xml"
+  ],
+  "manoranjan": [
+    "https://www.thehindu.com/entertainment/feeder/default.rss"
+  ]
+}

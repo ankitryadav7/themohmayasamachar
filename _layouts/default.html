@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: 'hi' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% seo %}
+{% feed_meta %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;800&family=Noto+Serif+Devanagari:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23c8102e'/><text x='16' y='23' font-size='18' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'>म</text></svg>">
+</head>
+<body>
+<div class="ticker"><div class="wrap"><span class="ticker-label">ताज़ा</span>
+  <div class="ticker-track">{% for p in site.posts limit:5 %}<a href="{{ p.url | relative_url }}">{{ p.title }}</a>{% endfor %}</div>
+</div></div>
+<header class="masthead">
+  <div class="wrap mast-inner">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <span class="brand-hi">{{ site.title }}</span>
+      <span class="brand-en">{{ site.title_en }} · {{ site.tagline }}</span>
+    </a>
+    <time class="today" id="today"></time>
+  </div>
+  <nav class="cats"><div class="wrap">
+    <a href="{{ '/' | relative_url }}" {% if page.url == '/' %}class="on"{% endif %}>होम</a>
+    {% for c in site.categories_list %}<a href="{{ '/category/' | append: c.key | append: '/' | relative_url }}" {% if page.cat == c.key %}class="on"{% endif %}>{{ c.hi }}</a>{% endfor %}
+  </div></nav>
+</header>
+<main class="wrap">
+{{ content }}
+</main>
+<footer class="foot"><div class="wrap">
+  <p><strong>{{ site.title }}</strong> · {{ site.description }}</p>
+  <p><a href="{{ '/about/' | relative_url }}">हमारे बारे में / About</a> · <a href="{{ '/feed.xml' | relative_url }}">RSS</a> · © {{ 'now' | date: '%Y' }} {{ site.title_en }}</p>
+</div></footer>
+<script>
+document.getElementById('today').textContent = new Date().toLocaleDateString('hi-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Kolkata'});
+</script>
+</body>
+</html>

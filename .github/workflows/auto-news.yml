@@ -1,0 +1,39 @@
+name: Auto news
+
+on:
+  schedule:
+    - cron: "30 1 * * *"    # 7:00 AM IST
+    - cron: "30 7 * * *"    # 1:00 PM IST
+    - cron: "30 13 * * *"   # 7:00 PM IST
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: auto-news
+  cancel-in-progress: false
+
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Write news
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-flash-latest' }}
+          NEWS_LANG: ${{ vars.NEWS_LANG || 'hinglish' }}
+          MAX_PER_CATEGORY: ${{ vars.MAX_PER_CATEGORY || '1' }}
+        run: python3 scripts/auto_news.py
+      - name: Commit
+        run: |
+          git config user.name "Moh Maya Bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _posts _data
+          git diff --cached --quiet && echo "no new posts" && exit 0
+          git commit -m "auto news $(TZ=Asia/Kolkata date '+%d %b %H:%M')"
+          git push

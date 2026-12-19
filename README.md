@@ -1,4 +1,4 @@
-# मोह माया समाचार (samachar.ankitryadav7.in)
+# मोह माया समाचार (themohmayasamachar.ankitryadav7.in)
 
 Jekyll news site, GitHub Pages par free host hota hai. No build step needed on your side: GitHub khud build karta hai.
 
@@ -23,13 +23,13 @@ GitHub website par bhi kar sakte ho: repo > `_posts` > Add file > Create new fil
 ## Ek baar ka setup
 1. GitHub par **public** repo banao, e.g. `themohmayasamachar`, aur ye saari files upload/push karo.
 2. Repo > Settings > Pages > Source: `Deploy from a branch`, branch `main`, folder `/ (root)`.
-3. Custom domain: `samachar.ankitryadav7.in` (CNAME file already hai). DNS check hone ke baad "Enforce HTTPS" tick karo.
+3. Custom domain: `themohmayasamachar.ankitryadav7.in` (CNAME file already hai). DNS check hone ke baad "Enforce HTTPS" tick karo.
 
 ## GoDaddy DNS (ankitryadav7.in > DNS > Add New Record)
 
 | Type  | Name     | Value                  |
 |-------|----------|------------------------|
-| CNAME | samachar | ankitryadav7.github.io |
+| CNAME | themohmayasamachar | ankitryadav7.github.io |
 
 Baad mein themohmayasamachar.in kharido toh: `CNAME` file mein naya domain likho, us domain par 4 A records `@` → 185.199.108.153 / .109.153 / .110.153 / .111.153 daalo, aur Pages settings mein custom domain badlo.
 
